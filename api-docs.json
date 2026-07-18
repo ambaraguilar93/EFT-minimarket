@@ -1,0 +1,2225 @@
+{
+    "openapi": "3.0.1",
+    "info": {
+        "title": "Minimarket Plus API",
+        "description": "Documentación técnica de los microservicios de Minimarket Plus: gestión de productos, carritos, inventario, ventas y usuarios. Autenticación mediante JWT: obtén un token en POST /auth/login y pégalo en el botón 'Authorize' con el formato 'Bearer {token}'.",
+        "contact": {
+            "name": "Equipo de Desarrollo Minimarket Plus",
+            "email": "soporte@minimarketplus.com"
+        },
+        "license": {
+            "name": "Uso académico"
+        },
+        "version": "v1.0"
+    },
+    "servers": [
+        {
+            "url": "http://localhost:8080",
+            "description": "Generated server url"
+        }
+    ],
+    "security": [
+        {
+            "bearerAuth": []
+        }
+    ],
+    "tags": [
+        {
+            "name": "Productos",
+            "description": "Gestión del catálogo de productos del Minimarket"
+        },
+        {
+            "name": "Carrito",
+            "description": "Gestión del carrito de compras de los usuarios"
+        },
+        {
+            "name": "Usuarios",
+            "description": "Administración de clientes y roles del Minimarket"
+        },
+        {
+            "name": "Inventario",
+            "description": "Registro y consulta de movimientos de stock del Minimarket"
+        },
+        {
+            "name": "Autenticación",
+            "description": "Obtención de tokens JWT para acceder a los endpoints protegidos de la API"
+        }
+    ],
+    "paths": {
+        "/api/usuarios/{id}": {
+            "get": {
+                "tags": [
+                    "Usuarios"
+                ],
+                "summary": "Obtener usuario por ID",
+                "description": "Retorna los datos de un usuario específico según su identificador",
+                "operationId": "obtenerUsuarioPorId",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Usuario encontrado",
+                        "content": {
+                            "application/hal+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EntityModelUsuario"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "No autenticado: falta o es inválido el token JWT",
+                        "content": {
+                            "application/hal+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EntityModelUsuario"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "No tiene permisos para acceder a este recurso",
+                        "content": {
+                            "application/hal+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EntityModelUsuario"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Usuario no encontrado",
+                        "content": {
+                            "application/hal+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EntityModelUsuario"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "Usuarios"
+                ],
+                "summary": "Actualizar un usuario",
+                "description": "Actualiza los datos de un usuario existente",
+                "operationId": "actualizarUsuario",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Usuario"
+                            },
+                            "example": {
+                                "username": "jperez",
+                                "password": "claveSegura123",
+                                "roles": [
+                                    {
+                                        "id": 2
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Usuario actualizado exitosamente",
+                        "content": {
+                            "application/hal+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EntityModelUsuario"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Datos del usuario inválidos (validación fallida)",
+                        "content": {
+                            "application/hal+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EntityModelUsuario"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "No autenticado: falta o es inválido el token JWT",
+                        "content": {
+                            "application/hal+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EntityModelUsuario"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "No tiene permisos para actualizar usuarios",
+                        "content": {
+                            "application/hal+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EntityModelUsuario"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Usuario no encontrado",
+                        "content": {
+                            "application/hal+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EntityModelUsuario"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Usuarios"
+                ],
+                "summary": "Eliminar un usuario",
+                "description": "Elimina un usuario del sistema según su ID",
+                "operationId": "eliminarUsuario",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Usuario eliminado exitosamente"
+                    },
+                    "401": {
+                        "description": "No autenticado: falta o es inválido el token JWT"
+                    },
+                    "403": {
+                        "description": "No tiene permisos para eliminar usuarios"
+                    },
+                    "404": {
+                        "description": "Usuario no encontrado"
+                    }
+                }
+            }
+        },
+        "/api/productos/{id}": {
+            "get": {
+                "tags": [
+                    "Productos"
+                ],
+                "summary": "Obtener producto por ID",
+                "description": "Retorna un producto específico según su identificador",
+                "operationId": "obtenerProductoPorId",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Producto encontrado",
+                        "content": {
+                            "application/hal+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EntityModelProducto"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "No autenticado: falta o es inválido el token JWT",
+                        "content": {
+                            "application/hal+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EntityModelProducto"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "No tiene permisos para acceder a este recurso",
+                        "content": {
+                            "application/hal+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EntityModelProducto"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Producto no encontrado",
+                        "content": {
+                            "application/hal+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EntityModelProducto"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "Productos"
+                ],
+                "summary": "Actualizar un producto",
+                "description": "Actualiza los datos de un producto existente",
+                "operationId": "actualizarProducto",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Producto"
+                            },
+                            "example": {
+                                "nombre": "Leche entera 1L",
+                                "precio": 4.5,
+                                "stock": 120,
+                                "categoria": {
+                                    "id": 1
+                                }
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Producto actualizado exitosamente",
+                        "content": {
+                            "application/hal+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EntityModelProducto"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Datos del producto inválidos (validación fallida)",
+                        "content": {
+                            "application/hal+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EntityModelProducto"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "No autenticado: falta o es inválido el token JWT",
+                        "content": {
+                            "application/hal+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EntityModelProducto"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "No tiene permisos para actualizar productos",
+                        "content": {
+                            "application/hal+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EntityModelProducto"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Producto no encontrado",
+                        "content": {
+                            "application/hal+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EntityModelProducto"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Productos"
+                ],
+                "summary": "Eliminar un producto",
+                "description": "Elimina un producto del catálogo según su ID",
+                "operationId": "eliminarProducto",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Producto eliminado exitosamente"
+                    },
+                    "401": {
+                        "description": "No autenticado: falta o es inválido el token JWT"
+                    },
+                    "403": {
+                        "description": "No tiene permisos para eliminar productos"
+                    },
+                    "404": {
+                        "description": "Producto no encontrado"
+                    }
+                }
+            }
+        },
+        "/api/inventario/{id}": {
+            "get": {
+                "tags": [
+                    "Inventario"
+                ],
+                "summary": "Obtener movimiento de inventario por ID",
+                "description": "Retorna un movimiento de stock específico según su identificador",
+                "operationId": "obtenerMovimientoPorId",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Movimiento encontrado",
+                        "content": {
+                            "application/hal+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EntityModelInventario"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "No autenticado: falta o es inválido el token JWT",
+                        "content": {
+                            "application/hal+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EntityModelInventario"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "No tiene permisos para acceder a este recurso",
+                        "content": {
+                            "application/hal+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EntityModelInventario"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Movimiento no encontrado",
+                        "content": {
+                            "application/hal+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EntityModelInventario"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "Inventario"
+                ],
+                "summary": "Actualizar movimiento de inventario",
+                "description": "Modifica los datos de un movimiento de stock existente",
+                "operationId": "actualizarMovimiento",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Inventario"
+                            },
+                            "example": {
+                                "producto": {
+                                    "id": 1
+                                },
+                                "cantidad": 50,
+                                "tipoMovimiento": "Entrada",
+                                "fechaMovimiento": "2026-07-10"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Movimiento actualizado exitosamente",
+                        "content": {
+                            "application/hal+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EntityModelInventario"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Datos del movimiento inválidos (validación fallida)",
+                        "content": {
+                            "application/hal+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EntityModelInventario"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "No autenticado: falta o es inválido el token JWT",
+                        "content": {
+                            "application/hal+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EntityModelInventario"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "No tiene permisos para actualizar movimientos",
+                        "content": {
+                            "application/hal+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EntityModelInventario"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Movimiento no encontrado",
+                        "content": {
+                            "application/hal+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EntityModelInventario"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Inventario"
+                ],
+                "summary": "Eliminar movimiento de inventario",
+                "description": "Elimina un movimiento de stock según su ID",
+                "operationId": "eliminarMovimiento",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Movimiento eliminado exitosamente"
+                    },
+                    "401": {
+                        "description": "No autenticado: falta o es inválido el token JWT"
+                    },
+                    "403": {
+                        "description": "No tiene permisos para eliminar movimientos"
+                    },
+                    "404": {
+                        "description": "Movimiento no encontrado"
+                    }
+                }
+            }
+        },
+        "/api/detalle-ventas/{id}": {
+            "get": {
+                "tags": [
+                    "detalle-venta-controller"
+                ],
+                "operationId": "obtenerDetalleVentaPorId",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/DetalleVenta"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "detalle-venta-controller"
+                ],
+                "operationId": "actualizarDetalleVenta",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/DetalleVenta"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/DetalleVenta"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "detalle-venta-controller"
+                ],
+                "operationId": "eliminarDetalleVenta",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
+        },
+        "/api/categorias/{id}": {
+            "get": {
+                "tags": [
+                    "categoria-controller"
+                ],
+                "operationId": "obtenerCategoriaPorId",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Categoria"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "categoria-controller"
+                ],
+                "operationId": "actualizarCategoria",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Categoria"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Categoria"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "categoria-controller"
+                ],
+                "operationId": "eliminarCategoria",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
+        },
+        "/api/carrito/{id}": {
+            "get": {
+                "tags": [
+                    "Carrito"
+                ],
+                "summary": "Obtener ítem del carrito por ID",
+                "description": "Retorna un ítem específico del carrito según su identificador",
+                "operationId": "obtenerCarritoPorId",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Ítem del carrito encontrado",
+                        "content": {
+                            "application/hal+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EntityModelCarrito"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "No autenticado: falta o es inválido el token JWT",
+                        "content": {
+                            "application/hal+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EntityModelCarrito"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "No tiene permisos para acceder a este recurso",
+                        "content": {
+                            "application/hal+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EntityModelCarrito"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Ítem no encontrado",
+                        "content": {
+                            "application/hal+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EntityModelCarrito"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "Carrito"
+                ],
+                "summary": "Actualizar ítem del carrito",
+                "description": "Modifica la cantidad u otros datos de un ítem en el carrito",
+                "operationId": "actualizarCarrito",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Carrito"
+                            },
+                            "example": {
+                                "usuario": {
+                                    "id": 1
+                                },
+                                "producto": {
+                                    "id": 1
+                                },
+                                "cantidad": 3
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Ítem del carrito actualizado",
+                        "content": {
+                            "application/hal+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EntityModelCarrito"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Datos del ítem inválidos (validación fallida)",
+                        "content": {
+                            "application/hal+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EntityModelCarrito"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "No autenticado: falta o es inválido el token JWT",
+                        "content": {
+                            "application/hal+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EntityModelCarrito"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "No tiene permisos para actualizar el carrito",
+                        "content": {
+                            "application/hal+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EntityModelCarrito"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Ítem no encontrado",
+                        "content": {
+                            "application/hal+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EntityModelCarrito"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Carrito"
+                ],
+                "summary": "Eliminar producto del carrito",
+                "description": "Elimina un ítem del carrito según su ID",
+                "operationId": "eliminarProductoDelCarrito",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Ítem eliminado del carrito exitosamente"
+                    },
+                    "401": {
+                        "description": "No autenticado: falta o es inválido el token JWT"
+                    },
+                    "403": {
+                        "description": "No tiene permisos para eliminar ítems del carrito"
+                    },
+                    "404": {
+                        "description": "Ítem no encontrado"
+                    }
+                }
+            }
+        },
+        "/auth/login": {
+            "post": {
+                "tags": [
+                    "Autenticación"
+                ],
+                "summary": "Iniciar sesión",
+                "description": "Valida las credenciales del usuario y retorna un token JWT que debe enviarse en el header 'Authorization: Bearer {token}' en las siguientes peticiones.",
+                "operationId": "login",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LoginRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Login exitoso, token JWT generado",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/LoginResponse"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Usuario o contraseña incorrectos"
+                    }
+                }
+            }
+        },
+        "/api/ventas": {
+            "get": {
+                "tags": [
+                    "venta-controller"
+                ],
+                "operationId": "listarVentas",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Venta"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "venta-controller"
+                ],
+                "operationId": "guardarVenta",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Venta"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Venta"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/usuarios": {
+            "get": {
+                "tags": [
+                    "Usuarios"
+                ],
+                "summary": "Listar todos los usuarios",
+                "description": "Retorna la lista de todos los usuarios registrados en el sistema",
+                "operationId": "listarUsuarios",
+                "responses": {
+                    "200": {
+                        "description": "Lista de usuarios obtenida exitosamente",
+                        "content": {
+                            "application/hal+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CollectionModelEntityModelUsuario"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "No autenticado: falta o es inválido el token JWT",
+                        "content": {
+                            "application/hal+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CollectionModelEntityModelUsuario"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "No tiene permisos para acceder a este recurso",
+                        "content": {
+                            "application/hal+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CollectionModelEntityModelUsuario"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Usuarios"
+                ],
+                "summary": "Agregar un nuevo usuario",
+                "description": "Registra un nuevo usuario en el sistema con sus roles asignados",
+                "operationId": "guardarUsuario",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Usuario"
+                            },
+                            "example": {
+                                "username": "jperez",
+                                "password": "claveSegura123",
+                                "roles": [
+                                    {
+                                        "id": 2
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Usuario creado exitosamente",
+                        "content": {
+                            "application/hal+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EntityModelUsuario"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Datos del usuario inválidos (validación fallida)",
+                        "content": {
+                            "application/hal+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EntityModelUsuario"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "No autenticado: falta o es inválido el token JWT",
+                        "content": {
+                            "application/hal+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EntityModelUsuario"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "No tiene permisos para crear usuarios",
+                        "content": {
+                            "application/hal+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EntityModelUsuario"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/productos": {
+            "get": {
+                "tags": [
+                    "Productos"
+                ],
+                "summary": "Listar todos los productos",
+                "description": "Retorna la lista completa de productos disponibles en el Minimarket",
+                "operationId": "listarProductos",
+                "responses": {
+                    "200": {
+                        "description": "Lista de productos obtenida exitosamente",
+                        "content": {
+                            "application/hal+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CollectionModelEntityModelProducto"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "No autenticado: falta o es inválido el token JWT",
+                        "content": {
+                            "application/hal+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CollectionModelEntityModelProducto"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "No tiene permisos para acceder a este recurso",
+                        "content": {
+                            "application/hal+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CollectionModelEntityModelProducto"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Productos"
+                ],
+                "summary": "Agregar un nuevo producto",
+                "description": "Crea un nuevo producto en el catálogo del Minimarket",
+                "operationId": "guardarProducto",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Producto"
+                            },
+                            "example": {
+                                "nombre": "Leche entera 1L",
+                                "precio": 4.5,
+                                "stock": 120,
+                                "categoria": {
+                                    "id": 1
+                                }
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Producto creado exitosamente",
+                        "content": {
+                            "application/hal+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EntityModelProducto"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Datos del producto inválidos (validación fallida)",
+                        "content": {
+                            "application/hal+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EntityModelProducto"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "No autenticado: falta o es inválido el token JWT",
+                        "content": {
+                            "application/hal+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EntityModelProducto"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "No tiene permisos para crear productos",
+                        "content": {
+                            "application/hal+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EntityModelProducto"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/inventario": {
+            "get": {
+                "tags": [
+                    "Inventario"
+                ],
+                "summary": "Listar movimientos de inventario",
+                "description": "Retorna todos los movimientos de entrada y salida de stock registrados",
+                "operationId": "listarMovimientosDeInventario",
+                "responses": {
+                    "200": {
+                        "description": "Lista de movimientos obtenida exitosamente",
+                        "content": {
+                            "application/hal+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CollectionModelEntityModelInventario"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "No autenticado: falta o es inválido el token JWT",
+                        "content": {
+                            "application/hal+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CollectionModelEntityModelInventario"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "No tiene permisos para acceder a este recurso",
+                        "content": {
+                            "application/hal+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CollectionModelEntityModelInventario"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Inventario"
+                ],
+                "summary": "Registrar movimiento de inventario",
+                "description": "Registra una entrada o salida de stock para un producto",
+                "operationId": "registrarMovimiento",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Inventario"
+                            },
+                            "example": {
+                                "producto": {
+                                    "id": 1
+                                },
+                                "cantidad": 50,
+                                "tipoMovimiento": "Entrada",
+                                "fechaMovimiento": "2026-07-10"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Movimiento registrado exitosamente",
+                        "content": {
+                            "application/hal+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EntityModelInventario"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Datos del movimiento inválidos (validación fallida)",
+                        "content": {
+                            "application/hal+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EntityModelInventario"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "No autenticado: falta o es inválido el token JWT",
+                        "content": {
+                            "application/hal+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EntityModelInventario"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "No tiene permisos para registrar movimientos",
+                        "content": {
+                            "application/hal+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EntityModelInventario"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/detalle-ventas": {
+            "get": {
+                "tags": [
+                    "detalle-venta-controller"
+                ],
+                "operationId": "listarDetalleVentas",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/DetalleVenta"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "detalle-venta-controller"
+                ],
+                "operationId": "guardarDetalleVenta",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/DetalleVenta"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/DetalleVenta"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/categorias": {
+            "get": {
+                "tags": [
+                    "categoria-controller"
+                ],
+                "operationId": "listarCategorias",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Categoria"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "categoria-controller"
+                ],
+                "operationId": "guardarCategoria",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Categoria"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Categoria"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/carrito": {
+            "get": {
+                "tags": [
+                    "Carrito"
+                ],
+                "summary": "Listar productos del carrito",
+                "description": "Retorna todos los ítems actualmente registrados en el carrito",
+                "operationId": "listarCarrito",
+                "responses": {
+                    "200": {
+                        "description": "Lista del carrito obtenida exitosamente",
+                        "content": {
+                            "application/hal+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CollectionModelEntityModelCarrito"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "No autenticado: falta o es inválido el token JWT",
+                        "content": {
+                            "application/hal+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CollectionModelEntityModelCarrito"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "No tiene permisos para acceder a este recurso",
+                        "content": {
+                            "application/hal+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CollectionModelEntityModelCarrito"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Carrito"
+                ],
+                "summary": "Agregar producto al carrito",
+                "description": "Añade un nuevo ítem al carrito de compras",
+                "operationId": "agregarProductoAlCarrito",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Carrito"
+                            },
+                            "example": {
+                                "usuario": {
+                                    "id": 1
+                                },
+                                "producto": {
+                                    "id": 1
+                                },
+                                "cantidad": 3
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Producto agregado al carrito exitosamente",
+                        "content": {
+                            "application/hal+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EntityModelCarrito"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Datos del ítem inválidos (validación fallida)",
+                        "content": {
+                            "application/hal+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EntityModelCarrito"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "No autenticado: falta o es inválido el token JWT",
+                        "content": {
+                            "application/hal+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EntityModelCarrito"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "No tiene permisos para agregar ítems al carrito",
+                        "content": {
+                            "application/hal+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EntityModelCarrito"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/public/hola": {
+            "get": {
+                "tags": [
+                    "hola-mundo-controller"
+                ],
+                "operationId": "holaMundo",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/ventas/{id}": {
+            "get": {
+                "tags": [
+                    "venta-controller"
+                ],
+                "operationId": "obtenerVentaPorId",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Venta"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "Rol": {
+                "required": [
+                    "nombre"
+                ],
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "description": "Identificador único del rol",
+                        "format": "int64",
+                        "readOnly": true,
+                        "example": 1
+                    },
+                    "nombre": {
+                        "type": "string",
+                        "description": "Nombre del rol",
+                        "example": "GERENTE"
+                    }
+                },
+                "description": "Rol del sistema que define los permisos de un usuario (ej. GERENTE, CLIENTE)"
+            },
+            "Usuario": {
+                "required": [
+                    "password",
+                    "roles",
+                    "username"
+                ],
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "description": "Identificador único del usuario",
+                        "format": "int64",
+                        "readOnly": true,
+                        "example": 1
+                    },
+                    "username": {
+                        "maxLength": 40,
+                        "minLength": 3,
+                        "type": "string",
+                        "description": "Nombre de usuario",
+                        "example": "jperez"
+                    },
+                    "password": {
+                        "maxLength": 2147483647,
+                        "minLength": 6,
+                        "type": "string",
+                        "description": "Contraseña del usuario (solo se acepta en la solicitud, nunca se retorna en la respuesta)",
+                        "writeOnly": true,
+                        "example": "claveSegura123"
+                    },
+                    "roles": {
+                        "uniqueItems": true,
+                        "type": "array",
+                        "description": "Roles asignados al usuario (define sus permisos en el sistema)",
+                        "items": {
+                            "$ref": "#/components/schemas/Rol"
+                        }
+                    }
+                },
+                "description": "Usuario del sistema (cliente, cajero o administrador según sus roles)"
+            },
+            "EntityModelUsuario": {
+                "required": [
+                    "password",
+                    "roles",
+                    "username"
+                ],
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "description": "Identificador único del usuario",
+                        "format": "int64",
+                        "readOnly": true,
+                        "example": 1
+                    },
+                    "username": {
+                        "maxLength": 40,
+                        "minLength": 3,
+                        "type": "string",
+                        "description": "Nombre de usuario",
+                        "example": "jperez"
+                    },
+                    "password": {
+                        "maxLength": 2147483647,
+                        "minLength": 6,
+                        "type": "string",
+                        "description": "Contraseña del usuario (solo se acepta en la solicitud, nunca se retorna en la respuesta)",
+                        "writeOnly": true,
+                        "example": "claveSegura123"
+                    },
+                    "roles": {
+                        "uniqueItems": true,
+                        "type": "array",
+                        "description": "Roles asignados al usuario (define sus permisos en el sistema)",
+                        "items": {
+                            "$ref": "#/components/schemas/Rol"
+                        }
+                    },
+                    "_links": {
+                        "$ref": "#/components/schemas/Links"
+                    }
+                }
+            },
+            "Links": {
+                "type": "object",
+                "additionalProperties": {
+                    "$ref": "#/components/schemas/Link"
+                }
+            },
+            "Categoria": {
+                "required": [
+                    "nombre"
+                ],
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "description": "Identificador único de la categoría",
+                        "format": "int64",
+                        "readOnly": true,
+                        "example": 1
+                    },
+                    "nombre": {
+                        "maxLength": 60,
+                        "minLength": 0,
+                        "type": "string",
+                        "description": "Nombre de la categoría",
+                        "example": "Lácteos"
+                    }
+                },
+                "description": "Categoría a la que pertenecen uno o más productos"
+            },
+            "Producto": {
+                "required": [
+                    "categoria",
+                    "nombre",
+                    "precio",
+                    "stock"
+                ],
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "description": "Identificador único del producto",
+                        "format": "int64",
+                        "readOnly": true,
+                        "example": 1
+                    },
+                    "nombre": {
+                        "maxLength": 120,
+                        "minLength": 0,
+                        "type": "string",
+                        "description": "Nombre del producto",
+                        "example": "Leche entera 1L"
+                    },
+                    "precio": {
+                        "minimum": 0,
+                        "exclusiveMinimum": true,
+                        "type": "number",
+                        "description": "Precio unitario en soles",
+                        "format": "double",
+                        "example": 4.5
+                    },
+                    "stock": {
+                        "minimum": 0,
+                        "type": "integer",
+                        "description": "Cantidad disponible en inventario",
+                        "format": "int32",
+                        "example": 120
+                    },
+                    "categoria": {
+                        "$ref": "#/components/schemas/Categoria"
+                    }
+                },
+                "description": "Representa un producto del inventario del minimarket"
+            },
+            "EntityModelProducto": {
+                "required": [
+                    "categoria",
+                    "nombre",
+                    "precio",
+                    "stock"
+                ],
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "description": "Identificador único del producto",
+                        "format": "int64",
+                        "readOnly": true,
+                        "example": 1
+                    },
+                    "nombre": {
+                        "maxLength": 120,
+                        "minLength": 0,
+                        "type": "string",
+                        "description": "Nombre del producto",
+                        "example": "Leche entera 1L"
+                    },
+                    "precio": {
+                        "minimum": 0,
+                        "exclusiveMinimum": true,
+                        "type": "number",
+                        "description": "Precio unitario en soles",
+                        "format": "double",
+                        "example": 4.5
+                    },
+                    "stock": {
+                        "minimum": 0,
+                        "type": "integer",
+                        "description": "Cantidad disponible en inventario",
+                        "format": "int32",
+                        "example": 120
+                    },
+                    "categoria": {
+                        "$ref": "#/components/schemas/Categoria"
+                    },
+                    "_links": {
+                        "$ref": "#/components/schemas/Links"
+                    }
+                }
+            },
+            "Inventario": {
+                "required": [
+                    "cantidad",
+                    "fechaMovimiento",
+                    "producto",
+                    "tipoMovimiento"
+                ],
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "description": "Identificador único del movimiento",
+                        "format": "int64",
+                        "readOnly": true,
+                        "example": 1
+                    },
+                    "producto": {
+                        "$ref": "#/components/schemas/Producto"
+                    },
+                    "cantidad": {
+                        "minimum": 1,
+                        "type": "integer",
+                        "description": "Cantidad de unidades del movimiento",
+                        "format": "int32",
+                        "example": 50
+                    },
+                    "tipoMovimiento": {
+                        "pattern": "Entrada|Salida",
+                        "type": "string",
+                        "description": "Tipo de movimiento: 'Entrada' o 'Salida'",
+                        "example": "Entrada"
+                    },
+                    "fechaMovimiento": {
+                        "type": "string",
+                        "description": "Fecha en que se registró el movimiento",
+                        "format": "date-time"
+                    }
+                },
+                "description": "Movimiento de stock (entrada o salida) asociado a un producto"
+            },
+            "EntityModelInventario": {
+                "required": [
+                    "cantidad",
+                    "fechaMovimiento",
+                    "producto",
+                    "tipoMovimiento"
+                ],
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "description": "Identificador único del movimiento",
+                        "format": "int64",
+                        "readOnly": true,
+                        "example": 1
+                    },
+                    "producto": {
+                        "$ref": "#/components/schemas/Producto"
+                    },
+                    "cantidad": {
+                        "minimum": 1,
+                        "type": "integer",
+                        "description": "Cantidad de unidades del movimiento",
+                        "format": "int32",
+                        "example": 50
+                    },
+                    "tipoMovimiento": {
+                        "pattern": "Entrada|Salida",
+                        "type": "string",
+                        "description": "Tipo de movimiento: 'Entrada' o 'Salida'",
+                        "example": "Entrada"
+                    },
+                    "fechaMovimiento": {
+                        "type": "string",
+                        "description": "Fecha en que se registró el movimiento",
+                        "format": "date-time"
+                    },
+                    "_links": {
+                        "$ref": "#/components/schemas/Links"
+                    }
+                }
+            },
+            "DetalleVenta": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    "venta": {
+                        "$ref": "#/components/schemas/Venta"
+                    },
+                    "producto": {
+                        "$ref": "#/components/schemas/Producto"
+                    },
+                    "cantidad": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "precio": {
+                        "type": "number",
+                        "format": "double"
+                    }
+                }
+            },
+            "Venta": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    "usuario": {
+                        "$ref": "#/components/schemas/Usuario"
+                    },
+                    "fecha": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "detalles": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/DetalleVenta"
+                        }
+                    }
+                }
+            },
+            "Carrito": {
+                "required": [
+                    "cantidad",
+                    "producto",
+                    "usuario"
+                ],
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "description": "Identificador único del registro de carrito",
+                        "format": "int64",
+                        "readOnly": true,
+                        "example": 10
+                    },
+                    "usuario": {
+                        "$ref": "#/components/schemas/Usuario"
+                    },
+                    "producto": {
+                        "$ref": "#/components/schemas/Producto"
+                    },
+                    "cantidad": {
+                        "minimum": 1,
+                        "type": "integer",
+                        "description": "Cantidad de unidades del producto",
+                        "format": "int32",
+                        "example": 3
+                    }
+                },
+                "description": "Representa un producto y su cantidad dentro del carrito de compras de un usuario"
+            },
+            "EntityModelCarrito": {
+                "required": [
+                    "cantidad",
+                    "producto",
+                    "usuario"
+                ],
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "description": "Identificador único del registro de carrito",
+                        "format": "int64",
+                        "readOnly": true,
+                        "example": 10
+                    },
+                    "usuario": {
+                        "$ref": "#/components/schemas/Usuario"
+                    },
+                    "producto": {
+                        "$ref": "#/components/schemas/Producto"
+                    },
+                    "cantidad": {
+                        "minimum": 1,
+                        "type": "integer",
+                        "description": "Cantidad de unidades del producto",
+                        "format": "int32",
+                        "example": 3
+                    },
+                    "_links": {
+                        "$ref": "#/components/schemas/Links"
+                    }
+                }
+            },
+            "LoginRequest": {
+                "required": [
+                    "password",
+                    "username"
+                ],
+                "type": "object",
+                "properties": {
+                    "username": {
+                        "type": "string",
+                        "description": "Nombre de usuario",
+                        "example": "admin"
+                    },
+                    "password": {
+                        "type": "string",
+                        "description": "Contraseña",
+                        "example": "test1234"
+                    }
+                },
+                "description": "Credenciales para autenticarse y obtener un token JWT"
+            },
+            "LoginResponse": {
+                "type": "object",
+                "properties": {
+                    "token": {
+                        "type": "string",
+                        "description": "Token JWT a usar como 'Authorization: Bearer {token}'"
+                    },
+                    "tipo": {
+                        "type": "string",
+                        "description": "Tipo de token",
+                        "example": "Bearer"
+                    }
+                },
+                "description": "Token JWT emitido tras un login exitoso"
+            },
+            "CollectionModelEntityModelUsuario": {
+                "type": "object",
+                "properties": {
+                    "_embedded": {
+                        "type": "object",
+                        "properties": {
+                            "usuarioList": {
+                                "type": "array",
+                                "items": {
+                                    "$ref": "#/components/schemas/EntityModelUsuario"
+                                }
+                            }
+                        }
+                    },
+                    "_links": {
+                        "$ref": "#/components/schemas/Links"
+                    }
+                }
+            },
+            "CollectionModelEntityModelProducto": {
+                "type": "object",
+                "properties": {
+                    "_embedded": {
+                        "type": "object",
+                        "properties": {
+                            "productoList": {
+                                "type": "array",
+                                "items": {
+                                    "$ref": "#/components/schemas/EntityModelProducto"
+                                }
+                            }
+                        }
+                    },
+                    "_links": {
+                        "$ref": "#/components/schemas/Links"
+                    }
+                }
+            },
+            "CollectionModelEntityModelInventario": {
+                "type": "object",
+                "properties": {
+                    "_embedded": {
+                        "type": "object",
+                        "properties": {
+                            "inventarioList": {
+                                "type": "array",
+                                "items": {
+                                    "$ref": "#/components/schemas/EntityModelInventario"
+                                }
+                            }
+                        }
+                    },
+                    "_links": {
+                        "$ref": "#/components/schemas/Links"
+                    }
+                }
+            },
+            "CollectionModelEntityModelCarrito": {
+                "type": "object",
+                "properties": {
+                    "_embedded": {
+                        "type": "object",
+                        "properties": {
+                            "carritoList": {
+                                "type": "array",
+                                "items": {
+                                    "$ref": "#/components/schemas/EntityModelCarrito"
+                                }
+                            }
+                        }
+                    },
+                    "_links": {
+                        "$ref": "#/components/schemas/Links"
+                    }
+                }
+            },
+            "Link": {
+                "type": "object",
+                "properties": {
+                    "href": {
+                        "type": "string"
+                    },
+                    "hreflang": {
+                        "type": "string"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "type": {
+                        "type": "string"
+                    },
+                    "deprecation": {
+                        "type": "string"
+                    },
+                    "profile": {
+                        "type": "string"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "templated": {
+                        "type": "boolean"
+                    }
+                }
+            }
+        },
+        "securitySchemes": {
+            "bearerAuth": {
+                "type": "http",
+                "description": "Autenticación JWT. Inicia sesión en POST /auth/login para obtener el token y pégalo aquí (solo el token, Swagger agrega el prefijo 'Bearer' automáticamente).",
+                "name": "bearerAuth",
+                "scheme": "bearer",
+                "bearerFormat": "JWT"
+            }
+        }
+    }
+}
